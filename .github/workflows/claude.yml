@@ -1,0 +1,56 @@
+name: Claude Code
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  issues:
+    types: [opened, assigned]
+  pull_request_review:
+    types: [submitted]
+
+jobs:
+  claude:
+    if: |
+      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
+      (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||
+      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||
+      (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      id-token: write
+      actions: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      # 1. Generamos un token de acceso usando tu GitHub App personalizada
+      - name: Generate GitHub App Token
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.PRIVATE_KEY }}
+
+      # 2. Ejecutamos el bot oficial, pero inyectando nuestras reglas
+      - name: Run Claude Code (con DeepSeek)
+        uses: anthropics/claude-code-action@v1
+        env:
+          # Aquí inyectamos tu token de DeepSeek (camuflado como Anthropic)
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+          # IMPORTANTE: Si para usar DeepSeek localmente modificaste el Base URL
+          # (por ejemplo, usando un proxy, OpenRouter o la URL directa de DeepSeek),
+          # descomenta la siguiente línea y pon esa misma URL:
+          # ANTHROPIC_BASE_URL: https://api.deepseek.com/v1
+        with:
+          # Sustituimos el token OAuth de Anthropic por el token de tu App
+          github_token: ${{ steps.app-token.outputs.token }}
+          additional_permissions: |
+            actions: read
