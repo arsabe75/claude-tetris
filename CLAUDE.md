@@ -24,7 +24,7 @@ Three files, no dependencies:
 
 ### game.js structure
 
-**Constants** (tuneable at the top): `COLS` (10), `ROWS` (20), `BLOCK` (30), `COLORS` (7+null), `PIECES` (matrix shapes for I/O/T/S/Z/J/L indexed 1–7), `LINE_SCORES`.
+**Constants** (tuneable at the top): `COLS` (10), `ROWS` (20), `BLOCK` (30), `COLORS` (8+null), `PIECES` (matrix shapes for I/O/T/S/Z/J/L/tuerca indexed 1–8), `LINE_SCORES`.
 
 **Core state** (module-level `let`): `board` (2D int array, 0 = empty), `current`/`next` piece objects `{type, shape, x, y}`, `score`, `lines`, `level`, `paused`, `gameOver`, `dropInterval`, `dropAccum`.
 
