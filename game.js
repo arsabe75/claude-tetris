@@ -39,9 +39,37 @@ const overlay = document.getElementById('overlay');
 const overlayTitle = document.getElementById('overlay-title');
 const overlayScore = document.getElementById('overlay-score');
 const restartBtn = document.getElementById('restart-btn');
+const themeToggle = document.getElementById('theme-toggle');
+const themeLabel = document.getElementById('theme-label');
 
 let board, current, next, score, lines, level, paused, gameOver, lastTime, dropAccum, dropInterval, animId;
 
+// ── Theme ──────────────────────────────────────────────
+function applyTheme(light) {
+  document.body.classList.toggle('light', light);
+  themeToggle.checked = light;
+  themeLabel.textContent = light ? 'Light' : 'Dark';
+}
+
+function toggleTheme() {
+  const light = themeToggle.checked;
+  applyTheme(light);
+  try { localStorage.setItem('tetris-theme', light ? 'light' : 'dark'); } catch (_) { /* noop */ }
+}
+
+function loadTheme() {
+  let light = false; // default dark
+  try {
+    const stored = localStorage.getItem('tetris-theme');
+    light = stored === 'light';
+  } catch (_) { /* noop */ }
+  applyTheme(light);
+}
+
+themeToggle.addEventListener('change', toggleTheme);
+loadTheme();
+
+// ── Board / pieces ─────────────────────────────────────
 function createBoard() {
   return Array.from({ length: ROWS }, () => new Array(COLS).fill(0));
 }
@@ -169,7 +197,8 @@ function drawBlock(context, x, y, colorIndex, size, alpha) {
 }
 
 function drawGrid() {
-  ctx.strokeStyle = '#22222e';
+  const style = getComputedStyle(document.body);
+  ctx.strokeStyle = style.getPropertyValue('--grid-color').trim();
   ctx.lineWidth = 0.5;
   for (let c = 1; c < COLS; c++) {
     ctx.beginPath();
@@ -187,6 +216,12 @@ function drawGrid() {
 
 function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // canvas background
+  const style = getComputedStyle(document.body);
+  ctx.fillStyle = style.getPropertyValue('--canvas-bg').trim();
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
   drawGrid();
 
   // board
@@ -209,7 +244,9 @@ function draw() {
 
 function drawNext() {
   const NB = 30;
-  nextCtx.clearRect(0, 0, nextCanvas.width, nextCanvas.height);
+  const style = getComputedStyle(document.body);
+  nextCtx.fillStyle = style.getPropertyValue('--canvas-bg').trim();
+  nextCtx.fillRect(0, 0, nextCanvas.width, nextCanvas.height);
   const shape = next.shape;
   const offX = Math.floor((4 - shape[0].length) / 2);
   const offY = Math.floor((4 - shape.length) / 2);
