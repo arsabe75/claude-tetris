@@ -25,6 +25,10 @@
           <span class="label">LEVEL</span>
           <span class="value" id="level">1</span>
         </div>
+        <div class="panel-section">
+          <span class="label">COMBO</span>
+          <span class="value" id="combo">0</span>
+        </div>
 
         <div class="panel-section">
           <span class="label">NEXT</span>
@@ -60,6 +64,29 @@
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
         <button id="restart-btn">Reiniciar</button>
+
+        <!-- HIGH SCORES -->
+        <div id="highscore-section" class="highscore-section hidden">
+          <div class="hs-name-row hidden" id="hs-name-row">
+            <span class="label">TU NOMBRE</span>
+            <input type="text" id="player-name" maxlength="12" placeholder="AAA" />
+            <button id="save-score-btn" class="overlay-btn">Guardar</button>
+          </div>
+          <div class="overlay-section">
+            <span class="label">MEJORES PUNTUACIONES</span>
+            <table id="highscore-table">
+              <thead><tr><th>#</th><th>Nombre</th><th>Pts</th><th>Nivel</th><th>Líneas</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <button id="reset-scores-btn" class="overlay-btn overlay-btn-danger">Resetear</button>
+          </div>
+          <div class="overlay-section" id="combo-stats">
+            <span class="label">MEJOR COMBO</span>
+            <span class="value" id="best-combo">0</span>
+            <span class="label">MÁX LÍNEAS</span>
+            <span class="value" id="max-lines">0</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
