@@ -278,3 +278,36 @@ kbd {
 #restart-btn:hover {
   background: var(--btn-hover-bg);
 }
+
+/* ============================================
+   Skin Selector
+   ============================================ */
+#skin-select {
+  background: var(--canvas-bg);
+  color: var(--text-body);
+  border: 1px solid var(--canvas-border);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+
+/* Skin-specific canvas effects */
+body[data-skin="neon"] #board,
+body[data-skin="neon"] #next-canvas {
+  box-shadow: 0 0 15px var(--title-glow-1), 0 0 30px var(--title-glow-2);
+}
+
+body[data-skin="pastel"] #board,
+body[data-skin="pastel"] #next-canvas {
+  border-radius: 8px;
+}
+
+body[data-skin="pixel"] #board,
+body[data-skin="pixel"] #next-canvas {
+  border-width: 3px;
+  border-style: ridge;
+  border-color: var(--value-color);
+}
