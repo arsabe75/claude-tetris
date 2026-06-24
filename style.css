@@ -278,3 +278,99 @@ kbd {
 #restart-btn:hover {
   background: var(--btn-hover-bg);
 }
+
+/* ============================================
+   High Scores
+   ============================================ */
+.highscore-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+}
+
+.highscore-section.hidden {
+  display: none;
+}
+
+.hs-name-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
+.hs-name-row.hidden {
+  display: none;
+}
+
+#player-name {
+  background: var(--canvas-bg);
+  color: var(--text-body);
+  border: 1px solid var(--canvas-border);
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 14px;
+  text-align: center;
+  text-transform: uppercase;
+  max-width: 130px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+#player-name:focus {
+  outline: none;
+  border-color: var(--value-color);
+  box-shadow: 0 0 6px var(--title-glow-1);
+}
+
+#highscore-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+#highscore-table th,
+#highscore-table td {
+  padding: 3px 6px;
+  text-align: center;
+}
+
+#highscore-table th {
+  color: var(--label-color);
+  font-weight: 600;
+  font-size: 10px;
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--canvas-border);
+}
+
+#highscore-table td {
+  color: var(--text-body);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+}
+
+#highscore-table .highlight-row {
+  background: rgba(122, 162, 247, 0.2);
+  font-weight: 700;
+}
+
+.overlay-btn-danger {
+  background: #e57373;
+}
+
+.overlay-btn-danger:hover {
+  background: #ef9a9a;
+}
+
+#combo-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+}
+
+#combo-stats .value {
+  font-size: 20px;
+}
